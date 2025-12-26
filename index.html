@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RuFas - Rural Farm Simulation</title>
+    <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>RuFas</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#solutions">Solutions</a></li>
+                <li><a href="#modules">Modules</a></li>
+                <li><a href="#inputs">Inputs</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <button class="btn-secondary">Log in</button>
+                <button class="btn-primary">Sign Up for Free</button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h2>Rural Farm Simulation & Management</h2>
+                <p>Comprehensive agricultural simulation platform</p>
+            </div>
+            <div id="farm-scene" class="farm-scene">
+                <!-- 3D isometric farm scene will be rendered here -->
+                <canvas id="scene-canvas"></canvas>
+            </div>
+        </section>
+
+        <section id="inputs" class="input-section">
+            <h2>Configure Your Farm</h2>
+            <div class="input-grid">
+                <!-- Data Inputs -->
+                <div class="input-card">
+                    <h3>📊 Data</h3>
+                    <div class="input-group">
+                        <label>EEE Data</label>
+                        <input type="file" id="eee-input" accept=".csv,.json" />
+                    </div>
+                </div>
+
+                <!-- Animal Inputs -->
+                <div class="input-card">
+                    <h3>🐄 Animals</h3>
+                    <div class="input-group">
+                        <label>Animal Count</label>
+                        <input type="number" id="animal-count" min="0" max="100" value="10" />
+                    </div>
+                    <div class="input-group">
+                        <label>Animal Type</label>
+                        <select id="animal-type">
+                            <option value="cattle">Cattle</option>
+                            <option value="pig">Pig</option>
+                            <option value="chicken">Chicken</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Animal Health -->
+                <div class="input-card">
+                    <h3>🏥 Animal Health</h3>
+                    <div class="input-group">
+                        <label>Health Monitoring</label>
+                        <input type="checkbox" id="health-monitoring" checked />
+                    </div>
+                </div>
+
+                <!-- Configuration -->
+                <div class="input-card">
+                    <h3>⚙️ Config</h3>
+                    <div class="input-group">
+                        <label>Configuration File</label>
+                        <input type="file" id="config-input" accept=".json" />
+                    </div>
+                </div>
+
+                <!-- Crop Management -->
+                <div class="input-card">
+                    <h3>🌾 Crops</h3>
+                    <div class="input-group">
+                        <label>Crop Type</label>
+                        <select id="crop-type">
+                            <option value="cassava">Cassava</option>
+                            <option value="rice">Rice</option>
+                            <option value="corn">Corn</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Field Size (hectares)</label>
+                        <input type="number" id="field-size" min="0" max="100" value="5" />
+                    </div>
+                </div>
+
+                <!-- Crop Configurations -->
+                <div class="input-card">
+                    <h3>🌱 Crop Configurations</h3>
+                    <div class="input-group">
+                        <label>Configuration File</label>
+                        <input type="file" id="crop-config-input" accept=".json" />
+                    </div>
+                </div>
+
+                <!-- Feed Management -->
+                <div class="input-card">
+                    <h3>🌾 Feed</h3>
+                    <div class="input-group">
+                        <label>Feed Amount (kg)</label>
+                        <input type="number" id="feed-amount" min="0" value="100" />
+                    </div>
+                </div>
+
+                <!-- Fertilizer Schedule -->
+                <div class="input-card">
+                    <h3>💧 Fertilizer Schedule</h3>
+                    <div class="input-group">
+                        <label>Schedule Type</label>
+                        <select id="fertilizer-schedule">
+                            <option value="weekly">Weekly</option>
+                            <option value="biweekly">Bi-weekly</option>
+                            <option value="monthly">Monthly</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Field Configuration -->
+                <div class="input-card">
+                    <h3>🏞️ Field</h3>
+                    <div class="input-group">
+                        <label>Field Layout</label>
+                        <input type="file" id="field-input" accept=".json" />
+                    </div>
+                </div>
+
+                <!-- Manure Management -->
+                <div class="input-card">
+                    <h3>💩 Manure</h3>
+                    <div class="input-group">
+                        <label>Collection Enabled</label>
+                        <input type="checkbox" id="manure-collection" checked />
+                    </div>
+                </div>
+
+                <!-- Manure Schedule -->
+                <div class="input-card">
+                    <h3>📅 Manure Schedule</h3>
+                    <div class="input-group">
+                        <label>Application Schedule</label>
+                        <input type="file" id="manure-schedule-input" accept=".json" />
+                    </div>
+                </div>
+
+                <!-- Soil Management -->
+                <div class="input-card">
+                    <h3>🌍 Soil</h3>
+                    <div class="input-group">
+                        <label>Soil Type</label>
+                        <select id="soil-type">
+                            <option value="clay">Clay</option>
+                            <option value="loam">Loam</option>
+                            <option value="sandy">Sandy</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>pH Level</label>
+                        <input type="number" id="soil-ph" min="0" max="14" step="0.1" value="6.5" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn-large btn-primary" id="update-scene">Update Scene</button>
+                <button class="btn-large btn-secondary" id="reset-inputs">Reset Inputs</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2025 RuFas - Rural Farm Simulation Platform</p>
+        </div>
+    </footer>
+
+    <script src="src/scene-renderer.js"></script>
+    <script src="src/animations.js"></script>
+    <script src="src/app.js"></script>
+</body>
+</html>
